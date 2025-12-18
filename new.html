@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tournament Manager</title>
+  <link rel="stylesheet" href="new.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🏆</div>
+      <div>
+        <h1>Tournament Manager</h1>
+        <div class="small muted">Organize fixtures, scores & standings</div>
+      </div>
+    </div>
+
+    <nav class="controls">
+      <input id="search" type="search" placeholder="Search tournaments..." aria-label="Search tournaments" />
+      <button id="btn-new">New Tournament</button>
+      <button id="btn-sample">Load Sample</button>
+      <button id="btn-export-all">Export All</button>
+      <button id="btn-clear">Clear All</button>
+      <input id="file-input" type="file" accept=".csv,text/csv" class="hidden" aria-hidden="true" />
+      <button id="btn-import" title="Import teams CSV">Import CSV</button>
+      <button id="btn-backend-connect" title="Set backend URL">Connect</button>
+      <button id="btn-theme" title="Toggle theme" aria-label="Toggle theme" aria-pressed="false">🌙</button>
+      <button id="btn-pricing" title="Pricing">Pricing</button>
+      <button id="btn-upgrade" title="Upgrade" class="accent">Upgrade</button>
+      <span id="backend-status" class="small muted">No server</span>
+      <span id="pro-badge" class="small pro-badge hidden" aria-hidden="true">✅ No Ads (Pro)</span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <h2>All Tournaments</h2>
+      <ul id="tournament-list"></ul>
+    </aside>
+
+    <section class="mainpane">
+      <div id="content">
+        <p class="muted">Create a tournament to begin. Click <strong>New Tournament</strong> to start.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- New Tournament Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <h3 id="modal-title">Create Tournament</h3>
+      <label>Title
+        <input id="t-name" type="text" placeholder="College Cup" aria-label="Tournament title" />
+      </label>
+      <label>Type
+        <select id="t-type" aria-label="Tournament type">
+          <option value="round-robin">Round Robin</option>
+          <option value="knockout">Knockout (single-elim)</option>
+        </select>
+      </label>
+      <label>Teams (one per line or comma separated)
+        <textarea id="t-teams" rows="6" placeholder="Team A\nTeam B\nTeam C" aria-label="Teams list"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button id="create-t">Create</button>
+        <button id="cancel-t">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing Modal -->
+  <div id="pricing-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pricing-title">
+    <div class="modal-content pricing-content">
+      <h3 id="pricing-title">Upgrade to Pro</h3>
+      <p class="muted">Free users can create 1 tournament per 30 days. Upgrade for unlimited tournaments and priority support.</p>
+      <div class="price-grid">
+        <div class="price-card">
+          <h4>Free</h4>
+          <div class="price">₹0</div>
+          <div class="muted">1 tournament / 30 days • up to 2 teams</div>
+          <ul>
+            <li>Round-robin & Knockout</li>
+            <li>CSV import/export</li>
+          </ul>
+          <div style="margin-top:8px"><button class="btn" data-plan="free">Current</button></div>
+        </div>
+        <div class="price-card price-pro">
+          <h4>Pro</h4>
+          <div class="price">₹199 / month</div>
+          <div class="muted">10 tournaments / month • up to 4 teams</div>
+          <ul>
+            <li>Priority support</li>
+            <li>Advanced exports</li>
+            <li>No ads</li>
+          </ul>
+          <div style="margin-top:8px"><button class="btn" id="btn-upgrade-now" data-plan="pro_month">Upgrade</button></div>
+        </div>
+        <div class="price-card price-club">
+          <h4>Club</h4>
+          <div class="price">₹499 / month</div>
+          <div class="muted">20 tournaments / month • up to 16 teams</div>
+          <ul>
+            <li>Dedicated support</li>
+            <li>Team management</li>
+            <li>No ads</li>
+          </ul>
+          <div style="margin-top:8px"><button class="btn" id="btn-upgrade-club" data-plan="club_month">Upgrade</button></div>
+        </div>
+      </div>
+      <div style="text-align:right;margin-top:10px"><button id="close-pricing" class="btn">Close</button></div>
+      <p class="small muted no-ads-note">Payments processed via Stripe. This is a demo integration.</p>
+    </div>
+  </div>
+
+  <!-- Interstitial ad (shown between views) -->
+  <div id="interstitial-ad" class="modal hidden" aria-hidden="true" role="dialog" aria-label="Advertisement">
+    <div class="modal-content ad-interstitial-content">
+      <div class="ad-center">
+        <div class="ad-placeholder">Ad Placeholder — Google Ad</div>
+        <div style="margin-top:8px"><button class="btn skip">Continue</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky bottom ad slot (improved) -->
+  <div id="ad-bottom" class="ad-bottom" role="complementary" aria-label="Advertisement" aria-hidden="false">
+    <div class="ad-inner">
+      <div class="ad-content">
+        <div class="ad-title">Sponsored — Support local sports</div>
+        <div class="ad-copy">Upgrade to Pro for unlimited tournaments and to remove ads.</div>
+      </div>
+      <div class="ad-actions">
+        <button id="ad-cta" class="btn">Upgrade</button>
+        <button id="ad-close" class="btn small" aria-label="Dismiss ad">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="new.js"></script>
+</body>
+</html>

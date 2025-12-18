@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  server:
+    build: ./server
+    ports:
+      - '3000:3000'
+    environment:
+      - PORT=3000
+      - JWT_SECRET=${JWT_SECRET:-dev_secret_change_me}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - DOMAIN=${DOMAIN:-http://localhost:5174}
+    volumes:
+      - ./server/data.db:/app/data.db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - '5174:80'
+    depends_on:
+      - server
+    environment:
+      - VITE_BACKEND_URL=http://localhost:3000

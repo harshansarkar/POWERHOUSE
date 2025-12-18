@@ -1,0 +1,137 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#fff;
+  --accent:#1f6feb;
+  --muted:#6b7280;
+  --text:#0f172a;
+  --muted-2:#94a3b8;
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* Dark theme overrides */
+html.dark, .dark{
+  --bg:#081222;
+  --card:#071226;
+  --accent:#60a5fa;
+  --muted:#9aa7b8;
+  --text:#e6eef8;
+  --glass: rgba(255,255,255,0.04);
+}
+
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif;margin:0;background:var(--bg);color:var(--text);transition:background 280ms ease,color 280ms ease}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:linear-gradient(90deg,#ffffffcc,#eef2ffcc);border-bottom:1px solid #e6eef8;transition:background 280ms ease}
+
+/* Smooth card and element transitions */
+.card, .sidebar, .mainpane, .topbar, .ad-bottom{transition:background 280ms ease, box-shadow 200ms ease, border-color 200ms ease;color:var(--text)}
+
+/* Button texture highlight */
+.btn, .controls button{position:relative;overflow:hidden;transition:transform 180ms ease, box-shadow 180ms ease}
+.btn::after, .controls button::after{content:'';position:absolute;left:-20%;top:-30%;width:140%;height:160%;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.14), rgba(255,255,255,0.03) 40%, transparent 60%);opacity:0;transform:translateY(6px) scale(1.02);transition:opacity 220ms ease, transform 220ms ease;pointer-events:none;mix-blend-mode:overlay}
+.btn:hover::after, .controls button:hover::after{opacity:1;transform:translateY(0) scale(1);}
+.btn:active{transform:scale(0.985)}
+.btn:focus{outline:3px solid rgba(31,111,235,0.12);outline-offset:2px}
+
+/* Theme toggle button small style */
+#btn-theme{padding:8px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--accent);cursor:pointer}
+#btn-theme:hover{transform:translateY(-2px)}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important}
+  .btn::after{transition:none}
+}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{font-size:26px}
+.topbar h1{margin:0;font-size:18px;color:var(--accent)}
+.controls{display:flex;align-items:center;gap:8px}
+.controls input[type=search]{padding:8px 10px;border-radius:8px;border:1px solid #eef2ff;width:220px}
+.controls button{padding:8px 10px;border-radius:8px;border:1px solid transparent;background:linear-gradient(180deg,#fff,#f6fbff);cursor:pointer;color:var(--accent);box-shadow:0 1px 0 rgba(0,0,0,0.03)}
+.controls #backend-status{margin-left:6px;color:#475569}
+.container{display:flex;gap:16px;padding:20px;max-width:1100px;margin:20px auto}
+.sidebar{width:260px;background:var(--card);padding:12px;border-radius:8px;box-shadow:0 4px 12px rgba(15,23,42,0.06)}
+.sidebar h2{margin-top:0}
+#tournament-list{list-style:none;padding:0;margin:0}
+#tournament-list li{padding:12px;border-radius:8px;margin-bottom:10px;cursor:pointer;border:1px solid #eef2ff;display:flex;align-items:center;justify-content:space-between}
+#tournament-list li .t-item-title{flex:1;margin-right:12px}
+#tournament-list li .delete-btn{padding:6px 8px;border-radius:6px;font-size:12px;border:1px solid rgba(185,28,28,0.08);background:transparent;color:#9a1a1a}
+#tournament-list li .delete-btn:hover{background:rgba(185,28,28,0.06);border-color:rgba(185,28,28,0.14)}
+#tournament-list li.active{background:linear-gradient(90deg,#eef2ff,#ffffff);border-color:var(--accent);font-weight:700}
+.mainpane{flex:1}
+.card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(12,17,43,0.06);margin-bottom:16px}
+.muted{color:var(--muted)}
+.flex{display:flex;gap:12px;align-items:center}
+.btn{padding:8px 12px;border-radius:8px;border:1px solid transparent;background:linear-gradient(180deg,#fff,#f6fbff);cursor:pointer;color:var(--accent);box-shadow:0 1px 0 rgba(0,0,0,0.03)}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left}
+.standings th{background:#f8fafc}
+..modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.46)}
+.modal-content{width:420px;max-width:94vw;background:var(--card);padding:18px;border-radius:10px}
+.modal-content.pricing-content{width:min(920px,94vw);max-width:920px}
+.modal.hidden{display:none}
+label{display:block;margin-bottom:8px}
+input[type=text],select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #eef2ff}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.small{font-size:13px;color:var(--muted)}
+.score-input{width:70px}
+.actions{display:flex;gap:8px;align-items:center;margin-top:8px}
+.hidden{display:none}
+/* knockout bracket columns */
+.knockout-container{display:flex;gap:18px;align-items:flex-start}
+.knockout-column{min-width:220px}
+.knockout-match{padding:8px;border:1px solid #eef2ff;border-radius:8px;margin-bottom:10px;background:linear-gradient(180deg,#fff,#fbfdff)}
+@media(max-width:900px){
+  .container{flex-direction:column}
+  .sidebar{width:100%}
+  .card{padding:12px}
+  .topbar nav{display:flex;flex-wrap:wrap;gap:8px}
+}
+@media(max-width:640px){
+  .controls input[type=search]{width:120px}
+  .knockout-container{flex-direction:column}
+  .knockout-column{min-width:unset}
+}
+
+/* Pricing modal & cards */
+.pricing-content .price-grid{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.price-card{flex:1 1 260px;min-width:220px;background:linear-gradient(180deg,#fff,#fbfdff);padding:12px;border-radius:8px;border:1px solid #eef2ff}
+.price-card.price-pro{border-color:#ffd6a5}
+.price-card h4{margin:0 0 8px 0}
+.price{font-size:20px;font-weight:700;color:var(--accent)}
+
+/* Interstitial ad styles */
+.ad-interstitial-content{width:380px;max-width:90%;text-align:center}
+.ad-center{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ad-placeholder{min-height:60px;display:flex;align-items:center;justify-content:center;padding:10px;border-radius:6px;border:1px dashed #e6eef8;background:#fff}
+
+/* Sticky bottom ad */
+.ad-bottom{position:fixed;left:50%;transform:translateX(-50%) translateY(120%);bottom:12px;z-index:60;min-width:320px;max-width:920px;padding:10px;border-radius:14px;background:linear-gradient(180deg,var(--card), color-mix(in srgb, var(--card) 90%, black 3%));box-shadow:0 12px 36px rgba(2,6,23,0.24);border:1px solid rgba(255,255,255,0.06);backdrop-filter: blur(6px);opacity:0;transition:transform 380ms cubic-bezier(.16,.84,.44,1), opacity 280ms ease}
+.ad-bottom.show{transform:translateX(-50%) translateY(0%);opacity:1}
+.ad-bottom.hide{transform:translateX(-50%) translateY(120%);opacity:0}
+.ad-bottom .ad-inner{display:flex;align-items:center;gap:12px}
+.ad-bottom .ad-content{flex:1}
+.ad-bottom .ad-title{font-weight:700;color:var(--text)}
+.ad-bottom .ad-copy{font-size:13px;color:var(--muted);margin-top:4px}
+.ad-bottom .ad-actions{display:flex;gap:8px;align-items:center}
+.ad-bottom button.small{padding:6px 8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+.ad-bottom button.small:hover{background:var(--glass);color:var(--text)}
+
+/* hover sheen for the whole bar */
+.ad-bottom::after{content:'';position:absolute;left:-10%;top:-20%;width:140%;height:160%;background:linear-gradient(120deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01) 40%, transparent 70%);opacity:0;transform:translateY(6px) scale(1.02);transition:opacity 260ms ease, transform 260ms ease;pointer-events:none;mix-blend-mode:overlay;border-radius:inherit}
+.ad-bottom:hover::after{opacity:1;transform:translateY(0) scale(1)}
+
+@media(max-width:640px){
+  .ad-bottom{left:8px;transform:none;right:8px;min-width:unset;padding:8px}
+  .ad-bottom .ad-inner{flex-direction:column;align-items:flex-start}
+}
+
+/* small visual accent for the upgrade button */
+button.accent{background:linear-gradient(90deg,#ffe9d6,#fff);border-color:#ffd6a5;color:#9a3412}
+
+/* Pro badge */
+.pro-badge{display:inline-block;margin-left:12px;padding:6px 8px;border-radius:999px;background:#0ea5a4;color:white;font-weight:600}
+.pro-badge.hidden{display:none}
+
+/* Accessibility focus for modals */
+.modal-content:focus{outline:3px solid rgba(31,111,235,0.12)}
+
